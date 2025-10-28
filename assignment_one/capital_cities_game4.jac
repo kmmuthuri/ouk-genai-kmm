@@ -1,0 +1,70 @@
+import random;
+
+
+# Keys are strings, values are dictionaries (string to string)
+glob continent_data: dict[str, dict[str, str]] = {
+    "Africa": {
+        "Nigeria": "Abuja",
+        "Kenya": "Nairobi",
+        "South Africa": "Pretoria",
+        "Egypt": "Cairo",
+        "Ghana": "Accra"
+    },
+    "Asia": {
+        "China": "Beijing",
+        "India": "New Delhi",
+        "Japan": "Tokyo",
+        "Thailand": "Bangkok",
+        "Indonesia": "Jakarta"
+    },
+    "Europe": {
+        "France": "Paris",
+        "Germany": "Berlin",
+        "Italy": "Rome",
+        "Spain": "Madrid",
+        "Netherlands": "Amsterdam"
+    },
+    "North America": {
+        "USA": "Washington, D.C.",
+        "Canada": "Ottawa",
+        "Mexico": "Mexico City",
+        "Cuba": "Havana",
+        "Panama": "Panama City"
+    },
+    "South America": {
+        "Brazil": "Brasília",
+        "Argentina": "Buenos Aires",
+        "Colombia": "Bogotá",
+        "Peru": "Lima",
+        "Chile": "Santiago"
+    },
+    "Australia": {
+        "Australia": "Canberra",
+        "New Zealand": "Wellington",
+        "Fiji": "Suva",
+        "Papua New Guinea": "Port Moresby",
+        "Samoa": "Apia"
+    },
+    "Antarctica": {
+        "There are no countries": "None"
+    }
+};
+
+
+walker GuessCapitalCityGame {
+    has selected_continent: str = "", country_capital_tuple: tuple() = tuple();
+
+    can start_game with `root entry;
+    def process_guess(guess: str);
+}
+
+
+node turn {
+    can check with GuessCapitalCityGame entry;
+}
+
+
+# Run the game
+ with entry {
+    GuessCapitalCityGame() spawn root;
+}
